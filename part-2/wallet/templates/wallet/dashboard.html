@@ -8,9 +8,12 @@
   <p class="balance">₱{{ wallet.balance|floatformat:"2g" }}</p>
   <p class="muted-light">{{ wallet.mobile }}</p>
   <div class="actions">
-    <a class="action" href="{% url 'wallet:cash_in' %}"><span>＋</span>Cash in</a>
-    <a class="action" href="{% url 'wallet:send_money' %}"><span>➜</span>Send money</a>
-    <a class="action" href="{% url 'wallet:history' %}"><span>☰</span>History</a>
+    <a class="action" href="{% url 'wallet:cash_in' %}">
+      <span>＋</span>Cash in</a>
+    <a class="action" href="{% url 'wallet:send_money' %}">
+      <span>➜</span>Send money</a>
+    <a class="action" href="{% url 'wallet:history' %}">
+      <span>☰</span>History</a>
   </div>
 </section>
 
@@ -20,7 +23,8 @@
     {% for contact in contacts %}
       <a class="contact" href="{{ contact.get_absolute_url }}">
         {% if contact.photo %}
-          <img class="avatar" src="{{ contact.photo.url }}" alt="{{ contact.name }}">
+          <img class="avatar" src="{{ contact.photo.url }}"
+               alt="{{ contact.name }}">
         {% else %}
           <span class="avatar">{{ contact.initials }}</span>
         {% endif %}
@@ -41,9 +45,18 @@
     {% for tx in recent %}
       <li>
         <a href="{{ tx.get_absolute_url }}">
-          <span class="tx-icon {% if tx.is_cash_in %}in{% else %}out{% endif %}">{% if tx.is_cash_in %}↓{% else %}↑{% endif %}</span>
-          <span class="tx-main"><strong>{{ tx.title }}</strong><small>{{ tx.created_at|date:"M j, Y · g:i A" }}</small></span>
-          <span class="tx-amount {% if tx.is_cash_in %}in{% endif %}">{{ tx.display_amount }}</span>
+          {% if tx.is_cash_in %}
+            <span class="tx-icon in">↓</span>
+          {% else %}
+            <span class="tx-icon out">↑</span>
+          {% endif %}
+          <span class="tx-main">
+            <strong>{{ tx.title }}</strong>
+            <small>{{ tx.created_at|date:"M j, Y · g:i A" }}</small>
+          </span>
+          <span class="tx-amount {% if tx.is_cash_in %}in{% endif %}">
+            {{ tx.display_amount }}
+          </span>
         </a>
       </li>
     {% empty %}

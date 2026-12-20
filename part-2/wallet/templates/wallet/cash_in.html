@@ -14,7 +14,9 @@
       <div class="field{% if field.errors %} has-error{% endif %}">
         {{ field.label_tag }}
         {{ field }}
-        {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        {% for error in field.errors %}
+          <p class="error">{{ error }}</p>
+        {% endfor %}
       </div>
     {% endfor %}
     <button class="btn btn-block" type="submit">Cash in</button>

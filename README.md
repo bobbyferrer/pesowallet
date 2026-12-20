@@ -52,6 +52,8 @@ Open http://127.0.0.1:8000/ for the site and http://127.0.0.1:8000/admin/ for th
 
 Run the tests with `python manage.py test wallet`.
 
+The `sample-photos/` folder has three contact photos you can upload in the admin.
+
 ## Where the Modules 1–4 ideas appear
 
 | Idea | Where |

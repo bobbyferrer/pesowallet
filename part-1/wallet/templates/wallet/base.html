@@ -4,13 +4,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
   <title>{% block title %}PesoWallet{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'wallet/css/style.css' %}">
+  <link rel="stylesheet"
+        href="{% static 'wallet/css/style.css' %}">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{% url 'wallet:dashboard' %}"><span class="logo">₱</span> PesoWallet</a>
+    <a class="brand" href="{% url 'wallet:dashboard' %}">
+      <span class="logo">₱</span> PesoWallet
+    </a>
     <nav>
       <a href="{% url 'wallet:dashboard' %}">Home</a>
     </nav>

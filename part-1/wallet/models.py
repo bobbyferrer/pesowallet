@@ -20,7 +20,6 @@ class Wallet(TimeStampedModel):
 
     @classmethod
     def get_main(cls):
-        """The one wallet this site shows. Made on first use."""
         wallet, created = cls.objects.get_or_create(
             pk=1, defaults={"owner": "Juan dela Cruz", "mobile": "09171234567"})
         return wallet
@@ -40,7 +39,8 @@ class Contact(TimeStampedModel):
 
     @property
     def initials(self):
-        return "".join(word[0] for word in self.name.split()[:2]).upper()
+        words = self.name.split()[:2]
+        return "".join(word[0] for word in words).upper()
 
 
 class Transaction(TimeStampedModel):
