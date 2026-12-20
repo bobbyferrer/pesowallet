@@ -1,0 +1,34 @@
+<!-- wallet/templates/wallet/contact_detail.html -->
+{% extends "wallet/base.html" %}
+
+{% block title %}{{ contact.name }} · PesoWallet{% endblock %}
+
+{% block content %}
+<section class="card profile">
+  {% if contact.photo %}
+    <img class="avatar big" src="{{ contact.photo.url }}" alt="{{ contact.name }}">
+  {% else %}
+    <span class="avatar big">{{ contact.initials }}</span>
+  {% endif %}
+  <h1>{{ contact.name }}</h1>
+  <p class="muted">{{ contact.mobile }}</p>
+  <a class="btn" href="{% url 'wallet:send_money' %}?to={{ contact.slug }}">Send money to {{ contact.name }}</a>
+</section>
+
+<section class="card">
+  <h2>Money sent to {{ contact.name }}</h2>
+  <ul class="tx-list">
+    {% for tx in transactions %}
+      <li>
+        <a href="{{ tx.get_absolute_url }}">
+          <span class="tx-icon out">↑</span>
+          <span class="tx-main"><strong>{{ tx.note|default:"No message" }}</strong><small>{{ tx.created_at|date:"M j, Y · g:i A" }}</small></span>
+          <span class="tx-amount">{{ tx.display_amount }}</span>
+        </a>
+      </li>
+    {% empty %}
+      <li class="muted">You have not sent money to {{ contact.name }} yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

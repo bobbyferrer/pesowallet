@@ -1,0 +1,22 @@
+<!-- wallet/templates/wallet/transaction_detail.html -->
+{% extends "wallet/base.html" %}
+
+{% block title %}Receipt · PesoWallet{% endblock %}
+
+{% block content %}
+<section class="card receipt">
+  <span class="tx-icon big {% if transaction.is_cash_in %}in{% else %}out{% endif %}">{% if transaction.is_cash_in %}↓{% else %}↑{% endif %}</span>
+  <h1>{{ transaction.title }}</h1>
+  <p class="receipt-amount {% if transaction.is_cash_in %}in{% endif %}">{{ transaction.display_amount }}</p>
+  <dl>
+    <dt>Reference no.</dt><dd>{{ transaction.reference }}</dd>
+    <dt>Date</dt><dd>{{ transaction.created_at|date:"F j, Y · g:i A" }}</dd>
+    <dt>Type</dt><dd>{{ transaction.get_kind_display }}</dd>
+    {% if transaction.contact %}
+      <dt>Recipient</dt><dd><a href="{{ transaction.contact.get_absolute_url }}">{{ transaction.contact }}</a> · {{ transaction.contact.mobile }}</dd>
+    {% endif %}
+    {% if transaction.note %}<dt>Note</dt><dd>{{ transaction.note }}</dd>{% endif %}
+  </dl>
+  <a class="btn" href="{% url 'wallet:dashboard' %}">Back to home</a>
+</section>
+{% endblock %}

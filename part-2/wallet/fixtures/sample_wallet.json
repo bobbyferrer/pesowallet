@@ -1,0 +1,157 @@
+[
+  {
+    "model": "wallet.wallet",
+    "pk": 1,
+    "fields": {
+      "owner": "Juan dela Cruz",
+      "mobile": "09171234567",
+      "balance": "13650.00",
+      "created_at": "2026-12-01T09:00:00+08:00",
+      "updated_at": "2026-12-01T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.contact",
+    "pk": 1,
+    "fields": {
+      "name": "Maria Santos",
+      "slug": "maria-santos",
+      "mobile": "09181112222",
+      "photo": "",
+      "created_at": "2026-12-01T09:00:00+08:00",
+      "updated_at": "2026-12-01T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.contact",
+    "pk": 2,
+    "fields": {
+      "name": "Paolo Reyes",
+      "slug": "paolo-reyes",
+      "mobile": "09273334444",
+      "photo": "",
+      "created_at": "2026-12-01T09:00:00+08:00",
+      "updated_at": "2026-12-01T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.contact",
+    "pk": 3,
+    "fields": {
+      "name": "Ana Cruz",
+      "slug": "ana-cruz",
+      "mobile": "09175556666",
+      "photo": "",
+      "created_at": "2026-12-01T09:00:00+08:00",
+      "updated_at": "2026-12-01T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.contact",
+    "pk": 4,
+    "fields": {
+      "name": "Mark Villanueva",
+      "slug": "mark-villanueva",
+      "mobile": "09998887777",
+      "photo": "",
+      "created_at": "2026-12-01T09:00:00+08:00",
+      "updated_at": "2026-12-01T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.contact",
+    "pk": 5,
+    "fields": {
+      "name": "Grace Lim",
+      "slug": "grace-lim",
+      "mobile": "09221239876",
+      "photo": "",
+      "created_at": "2026-12-01T09:00:00+08:00",
+      "updated_at": "2026-12-01T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.transaction",
+    "pk": 1,
+    "fields": {
+      "kind": "IN",
+      "amount": "15000.00",
+      "contact": null,
+      "note": "Salary from work",
+      "created_at": "2026-12-01T09:15:00+08:00",
+      "updated_at": "2026-12-01T09:15:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.transaction",
+    "pk": 2,
+    "fields": {
+      "kind": "OUT",
+      "amount": "500.00",
+      "contact": 1,
+      "note": "Lunch money",
+      "created_at": "2026-12-03T12:10:00+08:00",
+      "updated_at": "2026-12-03T12:10:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.transaction",
+    "pk": 3,
+    "fields": {
+      "kind": "OUT",
+      "amount": "1200.00",
+      "contact": 2,
+      "note": "Share for the Christmas party",
+      "created_at": "2026-12-05T18:40:00+08:00",
+      "updated_at": "2026-12-05T18:40:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.transaction",
+    "pk": 4,
+    "fields": {
+      "kind": "OUT",
+      "amount": "350.00",
+      "contact": 3,
+      "note": "Mobile load",
+      "created_at": "2026-12-08T08:05:00+08:00",
+      "updated_at": "2026-12-08T08:05:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.transaction",
+    "pk": 5,
+    "fields": {
+      "kind": "IN",
+      "amount": "3000.00",
+      "contact": null,
+      "note": "Freelance logo design",
+      "created_at": "2026-12-10T20:30:00+08:00",
+      "updated_at": "2026-12-10T20:30:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.transaction",
+    "pk": 6,
+    "fields": {
+      "kind": "OUT",
+      "amount": "800.00",
+      "contact": 4,
+      "note": "Basketball league fee",
+      "created_at": "2026-12-12T16:20:00+08:00",
+      "updated_at": "2026-12-12T16:20:00+08:00"
+    }
+  },
+  {
+    "model": "wallet.transaction",
+    "pk": 7,
+    "fields": {
+      "kind": "OUT",
+      "amount": "1500.00",
+      "contact": 5,
+      "note": "Gift for the godchildren",
+      "created_at": "2026-12-15T10:00:00+08:00",
+      "updated_at": "2026-12-15T10:00:00+08:00"
+    }
+  }
+]

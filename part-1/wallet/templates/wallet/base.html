@@ -1,0 +1,28 @@
+<!-- wallet/templates/wallet/base.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PesoWallet{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'wallet/css/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'wallet:dashboard' %}"><span class="logo">₱</span> PesoWallet</a>
+    <nav>
+      <a href="{% url 'wallet:dashboard' %}">Home</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">PesoWallet · a practice app · no real money</footer>
+</body>
+</html>

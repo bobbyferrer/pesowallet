@@ -1,0 +1,35 @@
+<!-- wallet/templates/wallet/transaction_list.html -->
+{% extends "wallet/base.html" %}
+
+{% block title %}History · PesoWallet{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Transaction history</h1>
+  <div class="tabs">
+    <a href="?" class="{% if not kind %}active{% endif %}">All</a>
+    <a href="?kind=IN" class="{% if kind == 'IN' %}active{% endif %}">Cash in</a>
+    <a href="?kind=OUT" class="{% if kind == 'OUT' %}active{% endif %}">Sent</a>
+  </div>
+  <ul class="tx-list">
+    {% for tx in transactions %}
+      <li>
+        <a href="{{ tx.get_absolute_url }}">
+          <span class="tx-icon {% if tx.is_cash_in %}in{% else %}out{% endif %}">{% if tx.is_cash_in %}↓{% else %}↑{% endif %}</span>
+          <span class="tx-main"><strong>{{ tx.title }}</strong><small>{{ tx.created_at|date:"M j, Y · g:i A" }}{% if tx.note %} · {{ tx.note }}{% endif %}</small></span>
+          <span class="tx-amount {% if tx.is_cash_in %}in{% endif %}">{{ tx.display_amount }}</span>
+        </a>
+      </li>
+    {% empty %}
+      <li class="muted">Nothing here yet.</li>
+    {% endfor %}
+  </ul>
+  {% if page_obj.has_other_pages %}
+    <div class="pager">
+      {% if page_obj.has_previous %}<a href="?kind={{ kind }}&page={{ page_obj.previous_page_number }}">← Newer</a>{% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?kind={{ kind }}&page={{ page_obj.next_page_number }}">Older →</a>{% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
